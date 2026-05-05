@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(ContractingApp());
+}
+
+class ContractingApp extends StatelessWidget {
+  const ContractingApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'شركة المقاولات الحديثة',
+      theme: ThemeData(primarySwatch: Colors.blueGrey),
+      home: HomeScreen(),
+    );
+  }
+}
+
+class Product {
+  final String name;
+  final String description;
+
+  Product({required this.name, required this.description});
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  _HomeScreenState createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  // قائمة المنتجات
+  final List<Product> products = [
+    Product(name: "أعمال الحجر الهاشمي", description: "واجهات خارجية فاخرة."),
+    Product(
+      name: "توريد وتركيب القرميد البلاستيك",
+      description: "عزل وحماية للأسقف.",
+    ),
+    Product(name: "القرميد الفخار (الشقف)", description: "تصميم كلاسيكي أصيل."),
+    Product(name: "بناء الهناجر المتكاملة", description: "حلول إنشائية سريعة."),
+    Product(name: "المزارع", description: "تجهيز وتخطيط المزارع."),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("متجر المقاولات"),
+        actions: [
+          // زر البحث في الـ AppBar
+          IconButton(
+            icon: Icon(Icons.search),
+            onPressed: () {
+              showSearch(context: context, delegate: ProductSearch(products));
+            },
+          ),
+        ],
+      ),
+      body: ListView.builder(
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            leading: Icon(Icons.category),
+            title: Text(products[index].name),
+            onTap: () {
+              // يمكن إضافة صفحة تفاصيل هنا
+            },
+          );
+        },
+      ),
+      // إضافة زر الدردشة (Floating Action Button)
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                "جاري فتح المحادثة... نضمن دائماً ان احنا نفذ الي مطلوب",
+              ),
+            ),
+          );
+        },
+        backgroundColor: Colors.blueGrey,
+        child: Icon(Icons.chat),
+      ),
+    );
+  }
+}
+
+// كلاس خاص بعملية البحث
+class ProductSearch extends SearchDelegate {
+  final List<Product> products;
+  ProductSearch(this.products);
+
+  @override
+  List<Widget>? buildActions(BuildContext context) {
+    return [IconButton(icon: Icon(Icons.clear), onPressed: () => query = "")];
+  }
+
+  @override
+  Widget? buildLeading(BuildContext context) {
+    return IconButton(
+      icon: Icon(Icons.arrow_back),
+      onPressed: () => close(context, null),
+    );
+  }
+
+  @override
+  Widget buildResults(BuildContext context) {
+    final results = products.where((p) => p.name.contains(query)).toList();
+    return ListView.builder(
+      itemCount: results.length,
+      itemBuilder: (context, index) =>
+          ListTile(title: Text(results[index].name)),
+    );
+  }
+
+  @override
+  Widget buildSuggestions(BuildContext context) {
+    final suggestions = products.where((p) => p.name.contains(query)).toList();
+    return ListView.builder(
+      itemCount: suggestions.length,
+      itemBuilder: (context, index) => ListTile(
+        title: Text(suggestions[index].name),
+        onTap: () {
+          query = suggestions[index].name;
+          showResults(context);
+        },
+      ),
+    );
+  }
+}
