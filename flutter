@@ -5,13 +5,11 @@ void main() {
 }
 
 class ContractingApp extends StatelessWidget {
-  const ContractingApp({super.key});
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'شركة المقاولات الحديثة',
+      title: 'شركة الحفني للمقاولات والديكور',
       theme: ThemeData(primarySwatch: Colors.blueGrey),
       home: HomeScreen(),
     );
@@ -21,114 +19,195 @@ class ContractingApp extends StatelessWidget {
 class Product {
   final String name;
   final String description;
+  final String imageUrl;
 
-  Product({required this.name, required this.description});
+  Product({
+    required this.name,
+    required this.description,
+    required this.imageUrl,
+  });
 }
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // قائمة المنتجات
+  // قائمة المنتجات مع روابط صور حقيقية من الويب
   final List<Product> products = [
-    Product(name: "أعمال الحجر الهاشمي", description: "واجهات خارجية فاخرة."),
+    Product(
+      name: "أعمال الحجر الهاشمي",
+      description:
+          "نتميز بتقديم أرقى واجهات الحجر الهاشمي (هيصم وأبيض أزازي) بتشطيبات احترافية.",
+      imageUrl:
+          "https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?q=80&w=500&auto=format&fit=crop",
+    ),
     Product(
       name: "توريد وتركيب القرميد البلاستيك",
-      description: "عزل وحماية للأسقف.",
+      description:
+          "أفضل الحلول العصرية لأسقف المنازل، مقاوم للعوامل الجوية وعازل ممتاز.",
+      imageUrl:
+          "https://images.unsplash.com/photo-1632759162353-06646cc7667d?q=80&w=500&auto=format&fit=crop",
     ),
-    Product(name: "القرميد الفخار (الشقف)", description: "تصميم كلاسيكي أصيل."),
-    Product(name: "بناء الهناجر المتكاملة", description: "حلول إنشائية سريعة."),
-    Product(name: "المزارع", description: "تجهيز وتخطيط المزارع."),
+    Product(
+      name: "القرميد الفخار (الشقف)",
+      description:
+          "لمسة كلاسيكية أصيلة للأسقف باستخدام أجود أنواع الفخار الطبيعي.",
+      imageUrl:
+          "https://images.unsplash.com/photo-1513584684374-8bdb74838a0f?q=80&w=500&auto=format&fit=crop",
+    ),
+    Product(
+      name: "بناء الهناجر المتكاملة",
+      description:
+          "تصميم وتنفيذ الهناجر والمستودعات الصناعية بأعلى المعايير الهندسية.",
+      imageUrl:
+          "https://images.unsplash.com/photo-1586528116311-ad8de3c8a50f?q=80&w=500&auto=format&fit=crop",
+    ),
+    Product(
+      name: "تجهيز المزارع",
+      description:
+          "إنشاء وتجهيز المزارع المتكاملة من حيث البنية التحتية والإنشاءات.",
+      imageUrl:
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=500&auto=format&fit=crop",
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("متجر المقاولات"),
-        actions: [
-          // زر البحث في الـ AppBar
-          IconButton(
-            icon: Icon(Icons.search),
-            onPressed: () {
-              showSearch(context: context, delegate: ProductSearch(products));
-            },
-          ),
-        ],
+      appBar: AppBar(title: Text("الحفني للمقاولات"), centerTitle: true),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              decoration: BoxDecoration(color: Colors.blueGrey),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    backgroundColor: Colors.white,
+                    radius: 30,
+                    child: Icon(
+                      Icons.engineering,
+                      size: 35,
+                      color: Colors.blueGrey,
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    "شركة الحفني للديكور",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    "متخصصون في التنفيذ المتكامل",
+                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(
+              leading: Icon(Icons.home),
+              title: Text("الرئيسية"),
+              onTap: () => Navigator.pop(context),
+            ),
+            ListTile(
+              leading: Icon(Icons.contact_phone),
+              title: Text("اتصل بنا"),
+              onTap: () {},
+            ),
+            Divider(),
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Text(
+                "هدفنا ان احنا نفذ الي مطلوب بدقة",
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
       body: ListView.builder(
         itemCount: products.length,
         itemBuilder: (context, index) {
-          return ListTile(
-            leading: Icon(Icons.category),
-            title: Text(products[index].name),
-            onTap: () {
-              // يمكن إضافة صفحة تفاصيل هنا
-            },
-          );
-        },
-      ),
-      // إضافة زر الدردشة (Floating Action Button)
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                "جاري فتح المحادثة... نضمن دائماً ان احنا نفذ الي مطلوب",
-              ),
+          return Card(
+            elevation: 5,
+            margin: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Column(
+              children: [
+                // عرض الصورة من الويب
+                ClipRRect(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+                  child: Image.network(
+                    products[index].imageUrl,
+                    height: 180,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    // معالج في حالة فشل التحميل أو البطء
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Container(
+                        height: 180,
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      height: 180,
+                      color: Colors.grey[200],
+                      child: Icon(
+                        Icons.broken_image,
+                        size: 50,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        products[index].name,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        textAlign: TextAlign.right,
+                      ),
+                      SizedBox(height: 5),
+                      Text(
+                        products[index].description,
+                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                        textAlign: TextAlign.right,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           );
         },
-        backgroundColor: Colors.blueGrey,
-        child: Icon(Icons.chat),
       ),
-    );
-  }
-}
-
-// كلاس خاص بعملية البحث
-class ProductSearch extends SearchDelegate {
-  final List<Product> products;
-  ProductSearch(this.products);
-
-  @override
-  List<Widget>? buildActions(BuildContext context) {
-    return [IconButton(icon: Icon(Icons.clear), onPressed: () => query = "")];
-  }
-
-  @override
-  Widget? buildLeading(BuildContext context) {
-    return IconButton(
-      icon: Icon(Icons.arrow_back),
-      onPressed: () => close(context, null),
-    );
-  }
-
-  @override
-  Widget buildResults(BuildContext context) {
-    final results = products.where((p) => p.name.contains(query)).toList();
-    return ListView.builder(
-      itemCount: results.length,
-      itemBuilder: (context, index) =>
-          ListTile(title: Text(results[index].name)),
-    );
-  }
-
-  @override
-  Widget buildSuggestions(BuildContext context) {
-    final suggestions = products.where((p) => p.name.contains(query)).toList();
-    return ListView.builder(
-      itemCount: suggestions.length,
-      itemBuilder: (context, index) => ListTile(
-        title: Text(suggestions[index].name),
-        onTap: () {
-          query = suggestions[index].name;
-          showResults(context);
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text("جاري فتح الشات المباشر...")));
         },
+        child: Icon(Icons.chat_bubble),
+        backgroundColor: Colors.blueGrey,
       ),
     );
   }
